@@ -903,6 +903,7 @@ extension BrowserViewController: WKNavigationDelegate {
 
         if navigationAction.targetFrame?.isMainFrame ?? false {
             tab.changedUserAgent = Tab.ChangeUserAgent.contains(url: url, isPrivate: tab.isPrivate)
+            tab.clientCertificateAttempt = nil
         }
 
         pendingRequests[url.absoluteString] = navigationAction.request
@@ -964,6 +965,7 @@ extension BrowserViewController: WKNavigationDelegate {
             logger.log("Unable to access downloadHelper, it is nil", level: .warning, category: .webview)
             return
         }
+        downloadHelper.clientCertificates = clientCertificateDownloadAuthenticator(for: tabManager[webView])
         handleDownloadFiles(downloadHelper: downloadHelper)
     }
 
@@ -1165,7 +1167,8 @@ extension BrowserViewController: WKNavigationDelegate {
                 request: request,
                 mimeType: MIMEType.PDF,
                 cookies: cookies,
-                credential: credential
+                credential: credential,
+                clientCertificates: self?.clientCertificateDownloadAuthenticator(for: tab)
             )
             tempPDF.onDownloadProgressUpdate = { progress in
                 self?.handleDownloadProgressUpdate(progress: progress, tab: tab)
@@ -1337,6 +1340,7 @@ extension BrowserViewController: WKNavigationDelegate {
         }
 
         if let url = error.userInfo[NSURLErrorFailingURLErrorKey] as? URL {
+            let error = tabManager[webView].map { explainClientCertificateFailure(error, url: url, tab: $0) } ?? error
             guard var errorPageURLComponents = URLComponents(
                 string: "\(InternalURL.baseUrl)/\(ErrorPageHandler.path)") else {
                 ErrorPageHelper(certStore: profile.certStore).loadPage(error, forUrl: url, inWebView: webView)
@@ -1418,6 +1422,8 @@ extension BrowserViewController: WKNavigationDelegate {
                 // For example, an error is thrown when the user taps "Cancel" on the authentication prompt
                 return (.rejectProtectionSpace, nil)
             }
+        } else if authenticationMethod == NSURLAuthenticationMethodClientCertificate {
+            return await handleClientCertificateChallenge(challenge, webView: webView)
         } else {
             return defaultHandling
         }
@@ -1425,6 +1431,7 @@ extension BrowserViewController: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation?) {
         guard let tab = tabManager[webView] else { return }
+        tab.clientCertificateAttempt = nil
 
         // The main frame JSContext is available, and DOM parsing has begun.
         // Do not execute JS at this point that requires running prior to DOM parsing.

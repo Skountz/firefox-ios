@@ -109,6 +109,14 @@ public struct DefaultWKEngineConfigurationProvider: WKEngineConfigurationProvide
         isProxyEnabled = !configs.isEmpty
     }
 
+    /// Makes WebKit drop its sessions and pooled connections while keeping the current proxy stack,
+    /// for instance so that connections authenticated with a removed client certificate close.
+    /// Every webview must already be torn down, see `applyProxyConfigurations`.
+    @available(iOS 17.0, *)
+    public static func resetNetworkSessions() {
+        applyProxyConfigurations(VPNProxySessionProvider.shared.proxyConfigurations, forcingSessionReset: true)
+    }
+
     /// Before iOS 27.2 WebTransport bypasses the built-in relay proxy. The guard in user scripts hides it from pages,
     /// but (raw, shared and service) workers can still use it, and user scripts never run there.
     /// WebKit has no public API to turn it off, so this uses the private feature flag. This is the only switch that

@@ -45,8 +45,9 @@ final class CertificatesFetcher {
     func getCertificates(for url: URL,
                          completion: @escaping @Sendable ([Certificate]?) -> Void) {
         let logger = self.logger
+        let delegate = CertificateDelegate(completion: completion)
         let session = URLSession(configuration: configuration,
-                                 delegate: CertificateDelegate(completion: completion),
+                                 delegate: delegate,
                                  delegateQueue: nil)
 
         // Start a data task to trigger the certificate retrieval
@@ -55,7 +56,10 @@ final class CertificatesFetcher {
                 logger.log("\(error)",
                            level: .warning,
                            category: .certificate)
-                completion(nil)
+                // A server asking for a client certificate fails after its own chain was delivered.
+                if !delegate.didDeliverCertificates {
+                    completion(nil)
+                }
             }
         }
 
@@ -109,8 +113,14 @@ final class CertificatesHandler {
 }
 
 // Custom delegate to handle the authentication challenge
-final class CertificateDelegate: NSObject, URLSessionDelegate {
+final class CertificateDelegate: NSObject, URLSessionDelegate, @unchecked Sendable {
     private let completion: @Sendable ([Certificate]?) -> Void
+    private let lock = NSLock()
+    private var hasDeliveredCertificates = false
+
+    var didDeliverCertificates: Bool {
+        return lock.withLock { hasDeliveredCertificates }
+    }
 
     init(completion: @escaping @Sendable ([Certificate]?) -> Void) {
         self.completion = completion
@@ -123,8 +133,13 @@ final class CertificateDelegate: NSObject, URLSessionDelegate {
         URLSession.AuthChallengeDisposition,
         URLCredential?
     ) {
+        if challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodClientCertificate {
+            return (.performDefaultHandling, nil)
+        }
+
         if let serverTrust = challenge.protectionSpace.serverTrust {
             let certificatesHandler = CertificatesHandler(serverTrust: serverTrust)
+            lock.withLock { hasDeliveredCertificates = true }
             self.completion(certificatesHandler.handleCertificates())
             return (.useCredential, URLCredential(trust: serverTrust))
         } else {

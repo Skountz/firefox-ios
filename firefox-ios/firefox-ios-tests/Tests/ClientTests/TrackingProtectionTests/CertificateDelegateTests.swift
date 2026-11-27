@@ -40,6 +40,33 @@ final class CertificateDelegateTests: XCTestCase {
         await fulfillment(of: [expectation], timeout: 1)
     }
 
+    func testDelegate_withClientCertificateChallenge_usesDefaultHandlingWithoutCompletion() async {
+        let delegate = CertificateDelegate { _ in XCTFail("Completion must not be called") }
+        let challenge = URLAuthenticationChallenge(
+            protectionSpace: URLProtectionSpace(
+                host: "example.com",
+                port: 443,
+                protocol: "https",
+                realm: nil,
+                authenticationMethod: NSURLAuthenticationMethodClientCertificate
+            ),
+            proposedCredential: nil,
+            previousFailureCount: 0,
+            failureResponse: nil,
+            error: nil,
+            sender: MockChallengeSender()
+        )
+
+        let (disposition, credential) = await delegate.urlSession(
+            URLSession(configuration: .ephemeral),
+            didReceive: challenge
+        )
+
+        XCTAssertEqual(disposition, .performDefaultHandling)
+        XCTAssertNil(credential)
+        XCTAssertFalse(delegate.didDeliverCertificates)
+    }
+
     func testDelegate_withServerTrust_callsCompletionWithCertsAndUsesCredential() async throws {
         let generated = try await CertificateTestFactory.makeSelfSigned(commonName: "leaf.test")
         let trust = try CertificateTestFactory.makeTrust(from: [generated.secCertificate])
@@ -67,6 +94,7 @@ final class CertificateDelegateTests: XCTestCase {
 
         XCTAssertEqual(disposition, .useCredential)
         XCTAssertNotNil(credential)
+        XCTAssertTrue(delegate.didDeliverCertificates)
         await fulfillment(of: [expectation], timeout: 1)
     }
 }

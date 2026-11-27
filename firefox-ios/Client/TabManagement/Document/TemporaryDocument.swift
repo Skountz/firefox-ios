@@ -106,6 +106,8 @@ final class DefaultTemporaryDocument: NSObject,
     private let request: URLRequest?
     private let cookies: [HTTPCookie]
     private let credential: URLCredential?
+    private let clientCertificates: ClientCertificateDownloadAuthenticator?
+    private let clientCertificateSessionProvider: () -> URLSession
     private var currentDownloadTask: URLSessionDownloadTask?
 
     private var onDownload: ((URL?) -> Void)?
@@ -131,12 +133,18 @@ final class DefaultTemporaryDocument: NSObject,
         mimeType: String? = nil,
         cookies: [HTTPCookie] = [],
         credential: URLCredential? = nil,
+        clientCertificates: ClientCertificateDownloadAuthenticator? = nil,
         sessionProvider: @escaping () -> URLSession = { .sharedWithVPNProxy },
+        clientCertificateSessionProvider: @escaping () -> URLSession = {
+            URLSession(configuration: .ephemeral.withVPNProxy())
+        },
         logger: Logger = DefaultLogger.shared
     ) {
         self.request = Self.applyCookiesToRequest(request, cookies: cookies)
         self.cookies = cookies
         self.credential = credential
+        self.clientCertificates = clientCertificates
+        self.clientCertificateSessionProvider = clientCertificateSessionProvider
         self.filename = FilenameSanitizer.sanitize(filename)
         self.mimeType = mimeType
         self.sessionProvider = sessionProvider
@@ -155,6 +163,8 @@ final class DefaultTemporaryDocument: NSObject,
         self.request = request
         self.cookies = []
         self.credential = nil
+        self.clientCertificates = nil
+        self.clientCertificateSessionProvider = sessionProvider
         self.filename = FilenameSanitizer.sanitize(preflightResponse.suggestedFilename)
         self.mimeType = mimeType
         self.sessionProvider = sessionProvider
@@ -228,9 +238,14 @@ final class DefaultTemporaryDocument: NSObject,
             return
         }
         onDownload = completion
-        currentDownloadTask = sessionProvider().downloadTask(with: request)
+        // A shared session would keep the authenticated connection open for unrelated requests.
+        let session = clientCertificates == nil ? sessionProvider() : clientCertificateSessionProvider()
+        currentDownloadTask = session.downloadTask(with: request)
         currentDownloadTask?.delegate = WeakURLSessionDelegate(delegate: self)
         currentDownloadTask?.resume()
+        if clientCertificates != nil {
+            session.finishTasksAndInvalidate()
+        }
     }
 
     private func queryTempFile() -> URL? {
@@ -322,6 +337,7 @@ final class DefaultTemporaryDocument: NSObject,
         didReceive challenge: URLAuthenticationChallenge,
         completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
     ) {
+        if clientCertificates?.respond(to: challenge, completionHandler: completionHandler) == true { return }
         let method = challenge.protectionSpace.authenticationMethod
         let isHTTPAuthChallenge = method == NSURLAuthenticationMethodHTTPBasic
             || method == NSURLAuthenticationMethodHTTPDigest

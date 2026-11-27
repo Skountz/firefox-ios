@@ -217,6 +217,10 @@ class ClearPrivateDataTableViewController: ThemedTableViewController, FeatureFla
     }
     private func clearPrivateData(_ action: UIAlertAction) {
         let toggles = self.toggles
+        // Which sites may receive a client certificate is browsing data. The certificates are kept.
+        if ClientCertificateManager.shared.hasChoices {
+            Task { await ClientCertificateManager.shared.forgetAllChoices() }
+        }
         self.clearables
             .enumerated()
             .compactMap { (i, pair) in

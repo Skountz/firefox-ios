@@ -25,6 +25,7 @@
 	<key>keychain-access-groups</key>
 	<array>
 		<string>$(AppIdentifierPrefix)org.mozilla.ios.Firefox</string>
+		<string>$(AppIdentifierPrefix)org.mozilla.ios.Firefox.clientcertificates</string>
 	</array>
 </dict>
 </plist>

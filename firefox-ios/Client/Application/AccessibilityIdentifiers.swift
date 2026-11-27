@@ -737,6 +737,13 @@ enum AccessibilityIdentifiers {
             static let importBrowserData = "ImportBrowserData"
         }
 
+        enum ClientCertificates {
+            static let title = "ClientCertificatesSetting"
+            static let importButton = "ClientCertificates.Import"
+            static let forgetChoicesButton = "ClientCertificates.ForgetChoices"
+            static let dontSendButton = "ClientCertificates.DontSend"
+        }
+
         enum Notifications {
             static let title = "NotificationsSetting"
         }

@@ -533,6 +533,19 @@ class BrowserViewControllerWebViewDelegateTests: XCTestCase {
     }
 
     @MainActor
+    func testWebViewDidReceiveChallenge_MethodClientCertificate_outsideTabs_usesDefaultHandling() async {
+        let subject = createSubject()
+
+        let result = await subject.webView(
+            anyWebView(),
+            respondTo: anyAuthenticationChallenge(for: NSURLAuthenticationMethodClientCertificate)
+        )
+
+        XCTAssertEqual(result.0, .performDefaultHandling)
+        XCTAssertNil(result.1)
+    }
+
+    @MainActor
     private func createSubject(gleanWrapper: GleanWrapper = DefaultGleanWrapper()) -> BrowserViewController {
         let subject = BrowserViewController(profile: profile,
                                             tabManager: tabManager,

@@ -22,6 +22,7 @@ enum FeatureFlagID: String, CaseIterable {
     case browserDataImport
     case cellularDataRestrictedErrorPage
     case checkForReinstalls
+    case clientCertificates
     case configurationProfile
     case customReaderModeScheme
     case deeplinkOptimizationRefactor
@@ -131,6 +132,7 @@ enum FeatureFlagID: String, CaseIterable {
                 .browserDataExport,
                 .browserDataImport,
                 .checkForReinstalls,
+                .clientCertificates,
                 .configurationProfile,
                 .customReaderModeScheme,
                 .deeplinkOptimizationRefactor,

@@ -109,6 +109,7 @@ final class HTTPDownload: Download, URLSessionTaskDelegate, URLSessionDownloadDe
     fileprivate(set) var session: URLSession?
     fileprivate(set) var task: URLSessionDownloadTask?
     fileprivate(set) var cookieStore: WKHTTPCookieStore
+    var clientCertificates: ClientCertificateDownloadAuthenticator?
 
     private var resumeData: Data?
 
@@ -197,6 +198,16 @@ final class HTTPDownload: Download, URLSessionTaskDelegate, URLSessionDownloadDe
     }
 
     // MARK: - URLSessionTaskDelegate
+
+    func urlSession(
+        _ session: URLSession,
+        task: URLSessionTask,
+        didReceive challenge: URLAuthenticationChallenge,
+        completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
+    ) {
+        if clientCertificates?.respond(to: challenge, completionHandler: completionHandler) == true { return }
+        completionHandler(.performDefaultHandling, nil)
+    }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
         // Don't bubble up cancellation as an error if the

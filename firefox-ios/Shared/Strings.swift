@@ -6555,6 +6555,177 @@ extension String {
         comment: "The label for the Title field when editing a bookmark")
 }
 
+// MARK: - Client Certificates
+extension String {
+    public enum ClientCertificates {
+        public static let CancelButton = MZLocalizedString(
+            key: "ClientCertificates.CancelButton.v163",
+            tableName: "ClientCertificates",
+            value: "Cancel",
+            comment: "Button that closes a dialog about client certificates without doing anything.")
+        public static let ExpiredName = MZLocalizedString(
+            key: "ClientCertificates.ExpiredName.v163",
+            tableName: "ClientCertificates",
+            value: "%@ (expired)",
+            comment: "Name of a client certificate which is no longer valid. %@ is the name of the certificate.")
+
+        public enum Prompt {
+            public static let Title = MZLocalizedString(
+                key: "ClientCertificates.Prompt.Title.v163",
+                tableName: "ClientCertificates",
+                value: "Send a certificate?",
+                comment: "Title of a dialog shown when a website asks the user to identify with a client certificate.")
+            public static let Message = MZLocalizedString(
+                key: "ClientCertificates.Prompt.Message.v163",
+                tableName: "ClientCertificates",
+                value: "%@ is asking for a client certificate. The site will learn the identity in the certificate you choose.",
+                comment: "Message of the dialog where the user picks a client certificate for a website. %@ is the host name of the website, for example example.com")
+            public static let DontSendButton = MZLocalizedString(
+                key: "ClientCertificates.Prompt.DontSendButton.v163",
+                tableName: "ClientCertificates",
+                value: "Don’t Send",
+                comment: "Button to refuse to send any client certificate to a website.")
+        }
+
+        public enum Error {
+            public static let CertificateNotSent = MZLocalizedString(
+                key: "ClientCertificates.Error.CertificateNotSent.v163",
+                tableName: "ClientCertificates",
+                value: "This site may require a client certificate.",
+                comment: "Shown on the error page when a website failed to load, it asked for a client certificate and none was sent.")
+            public static let CertificateSent = MZLocalizedString(
+                key: "ClientCertificates.Error.CertificateSent.v163",
+                tableName: "ClientCertificates",
+                value: "The connection failed after sending your certificate. The site may have rejected it, or it may have expired. Try again to choose again.",
+                comment: "Shown on the error page when a website failed to load after the user sent a client certificate.")
+            public static let WrongPassword = MZLocalizedString(
+                key: "ClientCertificates.Error.WrongPassword.v163",
+                tableName: "ClientCertificates",
+                value: "The password is wrong or the file is damaged.",
+                comment: "Error shown when importing a client certificate file.")
+            public static let UnreadableFile = MZLocalizedString(
+                key: "ClientCertificates.Error.UnreadableFile.v163",
+                tableName: "ClientCertificates",
+                value: "This file can’t be read. If it uses newer encryption, try exporting it again with a compatible (legacy) option.",
+                comment: "Error shown when importing a client certificate file in a format that is not supported.")
+            public static let NoIdentity = MZLocalizedString(
+                key: "ClientCertificates.Error.NoIdentity.v163",
+                tableName: "ClientCertificates",
+                value: "This file doesn’t contain a certificate with a private key.",
+                comment: "Error shown when importing a file without a usable client certificate.")
+            public static let MultipleIdentities = MZLocalizedString(
+                key: "ClientCertificates.Error.MultipleIdentities.v163",
+                tableName: "ClientCertificates",
+                value: "This file contains more than one certificate with a private key. Export only one and try again.",
+                comment: "Error shown when importing a file with several client certificates.")
+            public static let AlreadyImported = MZLocalizedString(
+                key: "ClientCertificates.Error.AlreadyImported.v163",
+                tableName: "ClientCertificates",
+                value: "This certificate is already imported.",
+                comment: "Error shown when importing a client certificate twice.")
+            public static let Keychain = MZLocalizedString(
+                key: "ClientCertificates.Error.Keychain.v163",
+                tableName: "ClientCertificates",
+                value: "The certificate couldn’t be saved or removed.",
+                comment: "Error shown when the secure storage of the device fails.")
+        }
+
+        public enum Settings {
+            public static let Title = MZLocalizedString(
+                key: "ClientCertificates.Settings.Title.v163",
+                tableName: "ClientCertificates",
+                value: "Client Certificates",
+                comment: "Title of the settings screen where the user manages certificates used to identify to websites.")
+            public static let ImportButton = MZLocalizedString(
+                key: "ClientCertificates.Settings.ImportButton.v163",
+                tableName: "ClientCertificates",
+                value: "Import Certificate…",
+                comment: "Button to import a client certificate from a file.")
+            public static let ImportFooter = MZLocalizedString(
+                key: "ClientCertificates.Settings.ImportFooter.v163",
+                tableName: "ClientCertificates",
+                value: "Import a .p12 or .pfx file. It stays on this device. After importing, you can delete the file.",
+                comment: "Explanation under the button which imports a client certificate. .p12 and .pfx are file extensions.")
+            public static let ForgetChoicesButton = MZLocalizedString(
+                key: "ClientCertificates.Settings.ForgetChoicesButton.v163",
+                tableName: "ClientCertificates",
+                value: "Forget Site Choices",
+                comment: "Button to forget which websites may receive a client certificate.")
+            public static let ForgetChoicesFooter = MZLocalizedString(
+                key: "ClientCertificates.Settings.ForgetChoicesFooter.v163",
+                tableName: "ClientCertificates",
+                value: "Your choices for each site last until you quit the app. Certificates are never offered in private tabs. Forgetting reloads open tabs.",
+                comment: "Explanation under the button which forgets the certificate choices made for websites.")
+            public static let RemoveHint = MZLocalizedString(
+                key: "ClientCertificates.Settings.RemoveHint.v163",
+                tableName: "ClientCertificates",
+                value: "Removes this certificate",
+                comment: "VoiceOver hint of a row showing an imported client certificate.")
+            public static let IssuedBy = MZLocalizedString(
+                key: "ClientCertificates.Settings.IssuedBy.v163",
+                tableName: "ClientCertificates",
+                value: "Issued by %@",
+                comment: "Detail of a client certificate. %@ is the name of the authority which issued it.")
+            public static let ExpiresOn = MZLocalizedString(
+                key: "ClientCertificates.Settings.ExpiresOn.v163",
+                tableName: "ClientCertificates",
+                value: "Expires %@",
+                comment: "Detail of a client certificate. %@ is a date.")
+            public static let ExpiredOn = MZLocalizedString(
+                key: "ClientCertificates.Settings.ExpiredOn.v163",
+                tableName: "ClientCertificates",
+                value: "Expired %@",
+                comment: "Detail of a client certificate. %@ is a date in the past.")
+        }
+
+        public enum Import {
+            public static let PasswordTitle = MZLocalizedString(
+                key: "ClientCertificates.Import.PasswordTitle.v163",
+                tableName: "ClientCertificates",
+                value: "Certificate Password",
+                comment: "Title of the dialog asking for the password protecting a client certificate file.")
+            public static let PasswordMessage = MZLocalizedString(
+                key: "ClientCertificates.Import.PasswordMessage.v163",
+                tableName: "ClientCertificates",
+                value: "Enter the password of this file. It isn’t saved.",
+                comment: "Message of the dialog asking for the password of a client certificate file.")
+            public static let ContinueButton = MZLocalizedString(
+                key: "ClientCertificates.Import.ContinueButton.v163",
+                tableName: "ClientCertificates",
+                value: "Continue",
+                comment: "Button to continue importing a client certificate after typing its password.")
+            public static let ConfirmTitle = MZLocalizedString(
+                key: "ClientCertificates.Import.ConfirmTitle.v163",
+                tableName: "ClientCertificates",
+                value: "Import “%@”?",
+                comment: "Title of the dialog confirming the import of a client certificate. %@ is the name of the certificate.")
+            public static let ConfirmButton = MZLocalizedString(
+                key: "ClientCertificates.Import.ConfirmButton.v163",
+                tableName: "ClientCertificates",
+                value: "Import",
+                comment: "Button to confirm the import of a client certificate.")
+        }
+
+        public enum Remove {
+            public static let Title = MZLocalizedString(
+                key: "ClientCertificates.Remove.Title.v163",
+                tableName: "ClientCertificates",
+                value: "Remove “%@”?",
+                comment: "Title of the dialog confirming the removal of a client certificate. %@ is the name of the certificate.")
+            public static let Message = MZLocalizedString(
+                key: "ClientCertificates.Remove.Message.v163",
+                tableName: "ClientCertificates",
+                value: "Open tabs will reload to close connections which used certificates.",
+                comment: "Message of the dialog confirming the removal of a client certificate.")
+            public static let Button = MZLocalizedString(
+                key: "ClientCertificates.Remove.Button.v163",
+                tableName: "ClientCertificates",
+                value: "Remove",
+                comment: "Button to remove a client certificate.")
+        }
+    }
+}
+
 // MARK: - Clipboard Toast
 extension String {
     public static let GoToCopiedLink = MZLocalizedString(

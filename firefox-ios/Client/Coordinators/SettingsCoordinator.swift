@@ -354,6 +354,10 @@ final class SettingsCoordinator: BaseCoordinator,
         settingsViewController?.handle(route: .creditCard)
     }
 
+    func pressedClientCertificates() {
+        router.push(ClientCertificateSettingsViewController(windowUUID: windowUUID))
+    }
+
     func pressedRelayMask() {
         let viewController = RelayMaskSettingsViewController(profile: profile,
                                                              windowUUID: windowUUID,

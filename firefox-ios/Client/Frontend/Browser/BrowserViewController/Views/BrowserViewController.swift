@@ -93,6 +93,7 @@ class BrowserViewController: UIViewController,
     var zoomManager: ZoomPageManager
     let documentLogger: DocumentLogger
     var downloadHelper: DownloadHelper?
+    lazy var clientCertificateManager: ClientCertificateManager = .shared
 
     // MARK: Optional UI elements
 

@@ -459,6 +459,11 @@ class AppSettingsTableViewController: SettingsTableViewController,
 
         privacySettings.append(ContentBlockerSetting(settings: self, settingsDelegate: parentCoordinator))
 
+        if #available(iOS 17.0, *), featureFlagsProvider.isEnabled(.clientCertificates) {
+            privacySettings.append(ClientCertificatesSetting(theme: currentTheme(),
+                                                             settingsDelegate: parentCoordinator))
+        }
+
         if let profile {
             privacySettings.append(NotificationsSetting(theme: currentTheme(),
                                                         profile: profile,

@@ -23,6 +23,7 @@ include:
   - nimbus-features/browserDataTransferFeature.yaml
   - nimbus-features/cellularDataRestrictedErrorPageFeature.yaml
   - nimbus-features/checkForReinstallsFeature.yaml
+  - nimbus-features/clientCertificatesFeature.yaml
   - nimbus-features/configurationProfileFeature.yaml
   - nimbus-features/customReaderModeSchemeFeature.yaml
   - nimbus-features/deeplinkOptimizationRefactorFeature.yaml

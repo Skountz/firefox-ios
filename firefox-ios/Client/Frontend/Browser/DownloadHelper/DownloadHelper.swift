@@ -9,6 +9,7 @@ import WebKit
 import Shared
 
 class DownloadHelper: NSObject {
+    var clientCertificates: ClientCertificateDownloadAuthenticator?
     private let request: URLRequest
     private let preflightResponse: URLResponse
     private let cookieStore: WKHTTPCookieStore
@@ -75,6 +76,7 @@ class DownloadHelper: NSObject {
                                           preflightResponse: preflightResponse,
                                           request: request)
         else { return nil }
+        download.clientCertificates = clientCertificates
 
         let expectedSize = download.totalBytesExpected != nil ? ByteCountFormatter.string(
             fromByteCount: download.totalBytesExpected!,

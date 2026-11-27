@@ -93,6 +93,8 @@ class MockSettingsFlowDelegate: SettingsFlowDelegate,
 
     func pressedClearPrivateData() {}
 
+    func pressedClientCertificates() {}
+
     func pressedVPN() {
         pressedVPNCalled += 1
     }

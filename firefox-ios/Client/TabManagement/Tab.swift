@@ -353,6 +353,7 @@ class Tab: NSObject,
     var isEditing = false
     // TODO: [FXIOS-15182] We can remove this HTTP auth credential once the refactors to TemporaryDocument are implemented
     var httpAuthCredential: (host: String, credential: URLCredential)?
+    var clientCertificateAttempt: ClientCertificateNavigationAttempt?
     // When viewing a non-HTML content type in the webview (like a PDF document), this URL will
     // point to a tempfile containing the content so it can be shared to external applications.
     var temporaryDocument: TemporaryDocument?

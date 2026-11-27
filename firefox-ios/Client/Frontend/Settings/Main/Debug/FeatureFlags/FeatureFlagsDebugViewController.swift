@@ -129,6 +129,13 @@ final class FeatureFlagsDebugViewController: SettingsTableViewController, Featur
                 self?.reloadView()
             },
             FeatureFlagsBoolSetting(
+                with: .clientCertificates,
+                titleText: format(string: "Client Certificates"),
+                statusText: format(string: "Toggle to use client certificates on sites with mutual TLS")
+            ) { [weak self] _ in
+                self?.reloadView()
+            },
+            FeatureFlagsBoolSetting(
                 with: .configurationProfile,
                 titleText: format(string: "Configuration Profile"),
                 statusText: format(string: "Toggle to offer opening .mobileconfig profiles in Safari")

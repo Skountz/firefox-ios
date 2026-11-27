@@ -1,0 +1,19 @@
+# The configuration for the clientCertificatesFeature feature
+features:
+  client-certificates-feature:
+    no-lint: [MISSING_CONTACTS]
+    description: >
+      Lets the user import client certificates and send them to sites using mutual TLS
+    variables:
+      enabled:
+        description: >
+          Whether or not this feature is enabled
+        type: Boolean
+        default: false
+    defaults:
+      - channel: beta
+        value:
+          enabled: false
+      - channel: developer
+        value:
+          enabled: true

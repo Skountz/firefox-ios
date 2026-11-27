@@ -75,6 +75,9 @@ final class NimbusFeatureFlagLayer: NimbusFeatureFlagLayerProviding, Sendable {
         case .checkForReinstalls:
             return checkForReinstallsFeature()
 
+        case .clientCertificates:
+            return checkClientCertificatesFeature()
+
         case .configurationProfile:
             return checkConfigurationProfileFeature()
 
@@ -622,6 +625,10 @@ final class NimbusFeatureFlagLayer: NimbusFeatureFlagLayerProviding, Sendable {
 
     private func checkCellularDataRestrictedErrorPageFeature() -> Bool {
         return nimbus.features.cellularDataRestrictedErrorPageFeature.value().enabled
+    }
+
+    private func checkClientCertificatesFeature() -> Bool {
+        return nimbus.features.clientCertificatesFeature.value().enabled
     }
 
     private func checkConfigurationProfileFeature() -> Bool {

@@ -13045,6 +13045,8 @@
 		BCBE04E22E3A52D4004B6039 /* Summarize */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Summarize; sourceTree = "<group>"; };
 		BD7A00000000000000000001 /* BrowserDataTransfer */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = BrowserDataTransfer; sourceTree = "<group>"; };
 		BD7A00000000000000000002 /* BrowserDataTransfer */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = BrowserDataTransfer; sourceTree = "<group>"; };
+		CC17CE000000000000000001 /* ClientCertificates */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ClientCertificates; sourceTree = "<group>"; };
+		CC17CE000000000000000002 /* ClientCertificates */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ClientCertificates; sourceTree = "<group>"; };
 		ED85DD2C2DE669FF00487807 /* probes */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = probes; sourceTree = "<group>"; };
 		FC16179A00000000000000A1 /* WebCompat */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = WebCompat; sourceTree = "<group>"; };
 		FD0A00000000000000000001 /* FoxDash */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = FoxDash; sourceTree = "<group>"; };
@@ -18487,6 +18489,7 @@
 				E69DB0B91E97E301008A67E6 /* Telemetry */,
 				E65075551E37F714006961AC /* Utils */,
 				ED9DB41E2DC57DF80072FF5F /* Glean */,
+				CC17CE000000000000000001 /* ClientCertificates */,
 			);
 			path = Client;
 			sourceTree = "<group>";
@@ -18613,6 +18616,7 @@
 				8A96C4BA28F9E7B300B75884 /* XCTestCaseRootViewController.swift */,
 				2199A1D12DB80B6C00DC84BD /* ZoomPageManagerTests.swift */,
 				8C2FB1E92FF3D69C00C9A803 /* WebCompatReporter */,
+				CC17CE000000000000000002 /* ClientCertificates */,
 			);
 			path = ClientTests;
 			sourceTree = "<group>";
@@ -19288,6 +19292,7 @@
 				034784BA2E2690F600D04A84 /* TermsOfUse */,
 				BCBE04E22E3A52D4004B6039 /* Summarize */,
 				BD7A00000000000000000001 /* BrowserDataTransfer */,
+				CC17CE000000000000000001 /* ClientCertificates */,
 				ED85DD2C2DE669FF00487807 /* probes */,
 				FC16179A00000000000000A1 /* WebCompat */,
 				FD0A00000000000000000001 /* FoxDash */,
@@ -19340,6 +19345,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				BD7A00000000000000000002 /* BrowserDataTransfer */,
+				CC17CE000000000000000002 /* ClientCertificates */,
 				FD0A00000000000000000002 /* FoxDash */,
 			);
 			name = ClientTests;
